@@ -3,7 +3,7 @@
     "description": "One-click login buttons on the Panel login, for local development",
     "license": "MIT",
     "type": "kirby-plugin",
-    "version": "0.2.0",
+    "version": "0.3.0",
     "keywords": [
         "kirby",
         "kirby-plugin",
@@ -29,7 +29,7 @@
         "getkirby/composer-installer": "^1.2"
     },
     "require-dev": {
-        "getkirby/cms": "^5.0",
+        "getkirby/cms": "^5.0 || ^6.0",
         "phpunit/phpunit": "^11.5 || ^12"
     },
     "autoload": {
@@ -43,7 +43,7 @@
     "extra": {
         "installer-name": "dev-login",
         "kirby": {
-            "compatible": "^5.0"
+            "compatible": "^5.0 || ^6.0"
         }
     },
     "config": {

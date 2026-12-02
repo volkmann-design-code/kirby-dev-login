@@ -4,11 +4,23 @@
 	border-top: 1px solid var(--color-border);
 }
 
-/* collapsed: the accounts first, the form below them */
-.dev-login[data-collapse="true"] {
+/* collapsed: the accounts first, the form below them; and on Kirby 6,
+   whose login view spaces its parts itself */
+.dev-login[data-collapse="true"],
+.k-login-stack > .dev-login {
 	margin-top: 0;
 	padding-top: 0;
 	border-top: 0;
+}
+
+/* Kirby 6, collapsed: the accounts first; its form waits until the
+   button below the accounts opens it */
+.k-login-stack > .dev-login[data-collapse="true"] {
+	order: -1;
+}
+
+.k-login-stack:has(> .dev-login[data-collapse="true"][data-open="false"]) > .k-login-form {
+	display: none;
 }
 
 .dev-login-form {
@@ -30,14 +42,15 @@
 	gap: var(--spacing-2);
 }
 
-/* Kirby's filled buttons are as dark as the dialog in dark mode; the
-   Panel's background stands out from the dialog in both themes */
-.dev-login-buttons .k-button,
-.dev-login-form > .k-button {
+/* Kirby 5: its filled buttons are as dark as the login dialog in dark
+   mode; the Panel's background stands out from the dialog in both
+   themes */
+.k-login-dialog .dev-login-buttons .k-button,
+.k-login-dialog .dev-login-form > .k-button {
 	--button-color-back: var(--panel-color-back);
 }
 
-/* one card per row: the login dialog is narrow */
+/* one card per row: the login is narrow */
 .dev-login-cards {
 	grid-template-columns: 1fr;
 }
@@ -53,10 +66,15 @@
 }
 
 /* Kirby's cardlet, as tall as its text: a narrow icon column, no row
-   for options, the whole description */
+   for options, the whole description (Kirby 6 lays it out in
+   `.k-item-box`) */
 .dev-login-card .k-item[data-layout="cardlets"] {
 	--item-height: auto;
 	height: 100%;
+}
+
+.dev-login-card .k-item[data-layout="cardlets"],
+.dev-login-card .k-item[data-layout="cardlets"] .k-item-box {
 	grid-template-areas: "image content";
 	grid-template-columns: var(--height-xl) 1fr;
 	grid-template-rows: auto;
